@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda de Laura B. Pumas Andinos</title>
+    <!-- Bootstrap Icons y Google Fonts -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-pink: #ff2a75;
+            --dark-magenta: #4a001f;
+            --light-pink: #ffe3ec;
+            --gold-accent: #f4cb43;
+            --dark-bg: #1a000a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            /* Fondo Rosa Llamativo, Brillante y Ultra Moderno */
+            background: radial-gradient(circle at top, #ff4081 0%, #a3003e 40%, #2e0012 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: #fff;
+        }
+
+        /* Encabezado */
+        header {
+            background: rgba(46, 0, 18, 0.9);
+            backdrop-filter: blur(12px);
+            padding: 30px 20px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.4);
+            border-bottom: 4px solid var(--gold-accent);
+        }
+
+        header h1 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            background: linear-gradient(90deg, #ffffff, #ff80ab, var(--gold-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        header p {
+            color: #fce4ec;
+            font-size: 1rem;
+            font-weight: 400;
+        }
+
+        header p span {
+            color: var(--gold-accent);
+            font-weight: 600;
+        }
+
+        /* Buscador */
+        .search-container {
+            max-width: 550px;
+            margin: 20px auto 0 auto;
+            position: relative;
+        }
+
+        .search-container input {
+            width: 100%;
+            padding: 14px 20px 14px 50px;
+            border-radius: 30px;
+            border: 2px solid rgba(255,255,255,0.2);
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s;
+            backdrop-filter: blur(5px);
+        }
+
+        .search-container input::placeholder {
+            color: #f8bbd0;
+        }
+
+        .search-container input:focus {
+            outline: none;
+            border-color: var(--gold-accent);
+            background: rgba(255,255,255,0.25);
+            box-shadow: 0 0 15px rgba(244, 203, 67, 0.4);
+        }
+
+        .search-container i {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #f8bbd0;
+            font-size: 1.2rem;
+        }
+
+        /* Contenedor Principal */
+        .main-wrapper {
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 3fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 1024px) {
+            .main-wrapper {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Grid de Productos */
+        .productos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(5px);
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--gold-accent);
+            box-shadow: 0 15px 35px rgba(255, 42, 117, 0.3);
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .img-container {
+            width: 100%;
+            height: 190px;
+            overflow: hidden;
+            background: #fff;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .product-card:hover img {
+            transform: scale(1.08);
+        }
+
+        .product-info {
+            padding: 15px;
+            text-align: center;
+        }
+
+        .product-info h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #ffffff;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1.3;
+        }
+
+        .precio {
+            font-size: 1.3rem;
+            color: var(--gold-accent);
+            font-weight: 700;
+            margin-bottom: 12px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        /* Controles de cantidad */
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 6px;
+            border-radius: 30px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .btn-qty {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .btn-qty:hover {
+            background: var(--primary-pink);
+            box-shadow: 0 0 10px var(--primary-pink);
+        }
+
+        .qty-number {
+            font-weight: 700;
+            font-size: 1.1rem;
+            min-width: 25px;
+            color: #fff;
+        }
+
+        /* Seccion Carrito Lateral */
+        .cart-sidebar {
+            background: rgba(30, 0, 12, 0.95);
+            border: 2px solid var(--primary-pink);
+            padding: 25px;
+            border-radius: 24px;
+            height: fit-content;
+            position: sticky;
+            top: 170px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+        }
+
+        .cart-sidebar h2 {
+            font-size: 1.3rem;
+            border-bottom: 2px solid rgba(255,255,255,0.1);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-sidebar h2 span:first-child {
+            color: #ff80ab;
+        }
+
+        #badge-contador {
+            background: var(--primary-pink);
+            padding: 2px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        .cart-items {
+            max-height: 360px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+            padding-right: 5px;
+        }
+
+        /* Scrollbar del carrito */
+        .cart-items::-webkit-scrollbar {
+            width: 6px;
+        }
+        .cart-items::-webkit-scrollbar-thumb {
+            background: var(--primary-pink);
+            border-radius: 10px;
+        }
+
+        .cart-item-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .cart-item-info h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #fce4ec;
+        }
+
+        .cart-item-info p {
+            font-size: 0.85rem;
+            color: #f8bbd0;
+        }
+
+        .btn-remove {
+            background: none;
+            border: none;
+            color: #ff5252;
+            cursor: pointer;
+            font-size: 1.1rem;
+            padding: 5px;
+            transition: transform 0.2s;
+        }
+
+        .btn-remove:hover {
+            transform: scale(1.25);
+        }
+
+        .total-box {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 15px;
+            border-radius: 15px;
+            margin-top: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .btn-checkout {
+            background: linear-gradient(135deg, #25D366 0%, #1cbd57 100%);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 30px;
+            width: 100%;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
+            transition: all 0.3s;
+        }
+
+        .btn-checkout:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.6);
+            background: linear-gradient(135deg, #22c35e 0%, #19a94e 100%);
+        }
+
+        .btn-checkout:disabled {
+            background: #424242;
+            color: #9e9e9e;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .empty-text {
+            color: #f8bbd0;
+            text-align: center;
+            padding: 30px 0;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>TIENDA DE LAURA B. PUMAS ANDINOS</h1>
+        <p><i class="bi bi-heart-fill" style="color:var(--primary-pink)"></i> Tu Supermercado Favorito | Pide y paga seguro enviando tu <span><i class="bi bi-qr-code"></i> Código QR</span></p>
+        
+        <div class="search-container">
+            <i class="bi bi-search"></i>
+            <input type="text" id="buscador" placeholder="¿Qué deseas comprar hoy? Escribe aquí..." oninput="filtrarProductos()">
+        </div>
+    </header>
+
+    <div class="main-wrapper">
+        <!-- Grid Completo de Productos -->
+        <main class="productos-grid" id="contenedor-productos">
+            <!-- Cargados dinámicamente por JavaScript -->
+        </main>
+
+        <!-- Resumen de Pedido Lateral -->
+        <aside class="cart-sidebar">
+            <h2>
+                <span><i class="bi bi-basket3-fill"></i> Mi Pedido</span>
+                <span id="badge-contador">0</span>
+            </h2>
+            
+            <div class="cart-items" id="items-carrito">
+                <p class="empty-text" id="carrito-vacio">El carrito está vacío. ¡Elige tus productos!</p>
+            </div>
+
+            <div class="total-box">
+                <div class="total-row">
+                    <span>Total a pagar:</span>
+                    <span id="total-precio" style="color: var(--gold-accent);">0.00 Bs.</span>
+                </div>
+            </div>
+
+            <button class="btn-checkout" id="btn-pedir" onclick="enviarPedidoAWhatsapp()" disabled>
+                <i class="bi bi-whatsapp"></i> Completar Pedido por WhatsApp
+            </button>
+        </aside>
+    </div>
+
+    <script>
+        // Catálogo Ampliado con más de 30 productos populares en supermercados de Bolivia
+        const productos = [
+            { id: 1, nombre: "Aceite Fino 1 Litro", precio: 14.50, img: "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=400" },
+            { id: 2, nombre: "Arroz Grano de Oro 1kg", precio: 8.50, img: "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400" },
+            { id: 3, nombre: "Fideo Lazzaroni Espagueti 1kg", precio: 9.00, img: "https://images.unsplash.com/photo-1612966608997-30d411b48217?w=400" },
+            { id: 4, nombre: "Azúcar Unagro Corriente 1kg", precio: 6.50, img: "https://images.unsplash.com/photo-1581783898377-1c85bf937427?w=400" },
+            { id: 5, nombre: "Café Copacabana Tradicional 250g", precio: 22.00, img: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=400" },
+            { id: 6, nombre: "Leche PIL Entera en Bolsa 1L", precio: 6.50, img: "https://images.unsplash.com/photo-1550583724-b2692b85b150?w=400" },
+            { id: 7, nombre: "Gaseosa Coca Cola Original 3L", precio: 13.50, img: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=400" },
+            { id: 8, nombre: "Detergente OMO Multiacción 1kg", precio: 18.00, img: "https://images.unsplash.com/photo-1607344645866-009c320c5ab8?w=400" },
+            { id: 9, nombre: "Harina de Trigo Hamburguesa 1kg", precio: 7.00, img: "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400" },
+            { id: 10, nombre: "Papel Higiénico Scott Rindemax (4 rollos)", precio: 10.00, img: "https://images.unsplash.com/photo-1584556812952-905ffd0c611a?w=400" },
+            { id: 11, nombre: "Cerveza Paceña en Lata 354ml", precio: 8.00, img: "https://images.unsplash.com/photo-1608270586620-248524c67de9?w=400" },
+            { id: 12, nombre: "Mantequilla Regio con Sal 250g", precio: 12.50, img: "https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d?w=400" },
+            { id: 13, nombre: "Atún Van Camp's en Aceite", precio: 11.50, img: "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?w=400" },
+            { id: 14, nombre: "Salsa de Tomate Pomarola 200g", precio: 4.50, img: "https://images.unsplash.com/photo-1601599965151-30c220c54761?w=400" },
+            { id: 15, nombre: "Mayonesa Kris Doypack 250g", precio: 7.50, img: "https://images.unsplash.com/photo-1584473457406-6240486418e9?w=400" },
+            { id: 16, nombre: "Ketchup Kris Doypack 250g", precio: 7.00, img: "https://images.unsplash.com/photo-1607305387299-a3d9611cd46f?w=400" },
+            { id: 17, nombre: "Galletas Agua Mabel's Paquete", precio: 9.50, img: "https://images.unsplash.com/photo-1590080875515-8a3a8dc5735e?w=400" },
+            { id: 18, nombre: "Chocolike PIL Polvo 400g", precio: 16.00, img: "https://images.unsplash.com/photo-1541658016709-82535e94bc69?w=400" },
+            { id: 19, nombre: "Té Sol de la Mañana (50 bolsitas)", precio: 8.50, img: "https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=400" },
+            { id: 20, nombre: "Yogurt PIL Frutilla 1 Litro", precio: 10.50, img: "https://images.unsplash.com/photo-1488477181946-6428a0291777?w=400" },
+            { id: 21, nombre: "Queso San Javier Tipo Menonita 1kg", precio: 42.00, img: "https://images.unsplash.com/photo-1486297678162-ad2a14b34837?w=400" },
+            { id: 22, nombre: "Lavavajilla Ola Limón 500g", precio: 6.50, img: "https://images.unsplash.com/photo-1607344645866-009c320c5ab8?w=400" },
+            { id: 23, nombre: "Champú Sedal Ceramidas 340ml", precio: 19.50, img: "https://images.unsplash.com/photo-1535585209827-a15fcdbc4c2d?w=400" },
+            { id: 24, nombre: "Jabón de Tocador Lux Unidad", precio: 4.50, img: "https://images.unsplash.com/photo-1607006342456-ba275cd34284?w=400" },
+            { id: 25, nombre: "Crema Dental Colgate Triple Acción", precio: 9.00, img: "https://images.unsplash.com/photo-1559599141-3816a0578166?w=400" },
+            { id: 26, nombre: "Snack Papitas Fritas Lays Familiar", precio: 11.00, img: "https://images.unsplash.com/photo-1566478989037-eec170784d0b?w=400" },
+            { id: 27, nombre: "Agua Mineral Vital sin gas 2L", precio: 5.50, img: "https://images.unsplash.com/photo-1608885898957-a599fb18de37?w=400" },
+            { id: 28, nombre: "Limpiador Poett Bebé 900ml", precio: 9.00, img: "https://images.unsplash.com/photo-1563453392212-326f5e854473?w=400" },
+            { id: 29, nombre: "Esponja de Cocina Scotch-Brite 2X1", precio: 5.00, img: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=400" },
+            { id: 30, nombre: "Sal Lodada Lobos 1kg", precio: 2.50, img: "https://images.unsplash.com/photo-1626132647523-66f5bf380027?w=400" },
+            { id: 31, nombre: "Mortadela Stege Paquete 250g", precio: 13.00, img: "https://images.unsplash.com/photo-1541518763669-27fef04b14ea?w=400" },
+            { id: 32, nombre: "Chorizo Viena Sofía Paquete 500g", precio: 17.50, img: "https://images.unsplash.com/photo-1532550907401-a500c9a57435?w=400" }
+        ];
+
+        let carrito = [];
+        const numeroDestino = "59175701286"; // Tu número de WhatsApp configurado
+
+        // Renderizar los productos en la interfaz principal
+        function cargarProductos(lista = productos) {
+            const contenedor = document.getElementById('contenedor-productos');
+            contenedor.innerHTML = '';
+            
+            if(lista.length === 0) {
+                contenedor.innerHTML = `<p class="empty-text" style="grid-column: 1/-1; font-size: 1.2rem;">No encontramos ese producto en la tienda.</p>`;
+                return;
+            }
+
+            lista.forEach(prod => {
+                const itemEnCarrito = carrito.find(item => item.id === prod.id);
+                const cantidad = itemEnCarrito ? itemEnCarrito.cantidad : 0;
+
+                contenedor.innerHTML += `
+                    <div class="product-card">
+                        <div class="img-container">
+                            <img src="${prod.img}" alt="${prod.nombre}">
+                        </div>
+                        <div class="product-info">
+                            <h3>${prod.nombre}</h3>
+                            <div class="precio">${prod.precio.toFixed(2)} Bs.</div>
+                            
+                            <div class="quantity-controls">
+                                <button class="btn-qty" onclick="modificarCantidad(${prod.id}, -1)"><i class="bi bi-dash"></i></button>
+                                <span class="qty-number" id="cant-${prod.id}">${cantidad}</span>
+                                <button class="btn-qty" onclick="modificarCantidad(${prod.id}, 1)"><i class="bi bi-plus"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // Modificar cantidad (Sumar o Restar)
+        function modificarCantidad(id, cambio) {
+            const producto = productos.find(p => p.id === id);
+            const itemEnCarrito = carrito.find(item => item.id === id);
+
+            if (itemEnCarrito) {
+                itemEnCarrito.cantidad += cambio;
+                if (itemEnCarrito.cantidad <= 0) {
+                    carrito = carrito.filter(item => item.id !== id);
+                }
+            } else if (cambio > 0) {
+                carrito.push({ ...producto, cantidad: 1 });
+            }
+
+            const elementoCantidad = document.getElementById(`cant-${id}`);
+            if (elementoCantidad) {
+                const nuevoItem = carrito.find(item => item.id === id);
+                elementoCantidad.innerText = nuevoItem ? nuevoItem.cantidad : 0;
+            }
+
+            actualizarCarritoSidebar();
+        }
+
+        // Actualizar barra lateral del carrito
+        function actualizarCarritoSidebar() {
+            const contenedorItems = document.getElementById('items-carrito');
+            const totalPrecioHTML = document.getElementById('total-precio');
+            const badgeContador = document.getElementById('badge-contador');
+            const btnPedir = document.getElementById('btn-pedir');
+            
+            let totalItems = carrito.reduce((acc, item) => acc + item.cantidad, 0);
+            badgeContador.innerText = totalItems;
+
+            if (carrito.length === 0) {
+                contenedorItems.innerHTML = '<p class="empty-text" id="carrito-vacio">El carrito está vacío. ¡Elige tus productos!</p>';
+                totalPrecioHTML.innerText = '0.00 Bs.';
+                btnPedir.disabled = true;
+                return;
+            }
+
+            btnPedir.disabled = false;
+            contenedorItems.innerHTML = '';
+            let totalDinero = 0;
+
+            carrito.forEach(item => {
+                const subtotal = item.precio * item.cantidad;
+                totalDinero += subtotal;
+
+                contenedorItems.innerHTML += `
+                    <div class="cart-item-row">
+                        <div class="cart-item-info">
+                            <h4>${item.nombre}</h4>
+                            <p>${item.cantidad} x ${item.precio.toFixed(2)} Bs.</p>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <span style="font-weight:700; color:var(--gold-accent);">${subtotal.toFixed(2)} Bs.</span>
+                            <button class="btn-remove" onclick="forzarEliminar(${item.id})"><i class="bi bi-trash3-fill"></i></button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            totalPrecioHTML.innerText = `${totalDinero.toFixed(2)} Bs.`;
+        }
+
+        // Forzar eliminación completa desde el ícono del basurero
+        function forzarEliminar(id) {
+            carrito = carrito.filter(item => item.id !== id);
+            const elementoCantidad = document.getElementById(`cant-${id}`);
+            if (elementoCantidad) elementoCantidad.innerText = 0;
+            actualizarCarritoSidebar();
+        }
+
+        // Buscador Inteligente en Tiempo Real
+        function filtrarProductos() {
+            const texto = document.getElementById('buscador').value.toLowerCase();
+            const filtrados = productos.filter(p => p.nombre.toLowerCase().includes(texto));
+            cargarProductos(filtrados);
+        }
+
+        // Envío directo a WhatsApp
+        function enviarPedidoAWhatsapp() {
+            if (carrito.length === 0) return;
+
+            let mensaje = `🏪 *TIENDA DE LAURA B. PUMAS ANDINOS*\n`;
+            mensaje += `_Nota de Pedido de Supermercado_\n`;
+            mensaje += `====================================\n\n`;
+
+            let total = 0;
+            carrito.forEach((item, index) => {
+                const subtotal = item.precio * item.cantidad;
+                total += subtotal;
+                mensaje += `*${index + 1}.* ${item.nombre}\n`;
+                mensaje += `    Cantidad: ${item.cantidad} x ${item.precio.toFixed(2)} Bs. | *Sub:* ${subtotal.toFixed(2)} Bs.\n`;
+            });
+
+            mensaje += `\n====================================\n`;
+            mensaje += `💰 *TOTAL A PAGAR:* ${total.toFixed(2)} Bs.\n\n`;
+            mensaje += `📌 *Forma de Pago:* Solicito Código QR\n\n`;
+            mensaje += `_Hola Laura, te envío mi lista de compras. Por favor, confírmame el pedido y mándame tu código QR para realizar el pago por transferencia bancaria._`;
+
+            const mensajeCodificado = encodeURIComponent(mensaje);
+            const urlFinal = `https://api.whatsapp.com/send?phone=${numeroDestino}&text=${mensajeCodificado}`;
+            
+            window.open(urlFinal, '_blank');
+        }
+
+        // Inicialización automática
+        cargarProductos();
+    </script>
+</body>
+</html>
